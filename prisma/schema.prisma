@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Upload {
+  id        String    @id @default(uuid())
+  filename  String
+  createdAt DateTime  @default(now())
+  articles  Article[]
+}
+
+model Article {
+  id               String   @id @default(uuid())
+  headline         String
+  page             Int
+  summary          String
+  fullTextExcerpt  String
+  mbaRelevance     String
+  relevanceScore   Int
+  sector           String?
+  functions        String   // JSON string array of function tags
+  swot             String?  // JSON: {strengths, weaknesses, opportunities, threats}
+  strategicRead    String?  // JSON: string[]
+  uploadId         String
+  upload           Upload   @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+  createdAt        DateTime @default(now())
+}
